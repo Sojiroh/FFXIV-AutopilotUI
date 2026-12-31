@@ -1,0 +1,29 @@
+FFXIV-AutopilotUI
+Copyright (c) 2026 Sojiroh
+
+This project is licensed under the GNU Affero General Public License v3.0
+or later. See the LICENSE.md file for the full license text.
+
+Redistributions and derivative works must preserve existing copyright
+notices and license information as required by the AGPL.
+
+The shell, components, styling and fonts are adapted from Auto PVP Series
+Grind, Copyright (c) 2026 Xeldar Alz, licensed under the AGPL v3.0 with
+additional terms under section 7(b) and 7(c). Those terms follow the code:
+every plugin that uses this library must show this credit in its README and
+on its About screen:
+
+    Based on Auto PVP Series Grind by XeldarAlz
+    https://github.com/XeldarAlz/FFXIV-AutoPVPSeriesGrind
+
+The About page of this library shows it; the README is the plugin's to write.
+A plugin that uses this library is also bound by the AGPL as a whole.
+
+This library is not written, maintained or endorsed by the original author.
+
+Third-party work this project builds on:
+
+- Noto Sans (SIL Open Font License 1.1), see AutopilotUI/Fonts.
+
+FINAL FANTASY XIV is a registered trademark of Square Enix Holdings Co., Ltd.
+This project is not affiliated with or endorsed by Square Enix.

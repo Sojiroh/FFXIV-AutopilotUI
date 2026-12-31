@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <AssemblyName>AutopilotUI</AssemblyName>
+    <RootNamespace>AutopilotUI</RootNamespace>
+    <Version>1.0.0.0</Version>
+    <Authors>Sojiroh</Authors>
+    <Copyright>Copyright (c) Sojiroh, XeldarAlz</Copyright>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <LangVersion>preview</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <!-- A library: the plugin that references it is what gets packaged, and what owns the lock file. -->
+    <Use_DalamudPackager>false</Use_DalamudPackager>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Linux)))'">
+    <DalamudLibPath>$(DALAMUD_HOME)/</DalamudLibPath>
+  </PropertyGroup>
+
+  <!-- Lands in the referencing plugin's output folder, and so in its zip. The explicit Link keeps
+       the Fonts folder however the referencing project reaches this one. -->
+  <ItemGroup>
+    <Content Include="Fonts\*.ttf;Fonts\*.txt">
+      <Link>Fonts\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+  </ItemGroup>
+</Project>
