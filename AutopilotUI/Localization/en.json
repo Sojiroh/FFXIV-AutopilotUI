@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "Start",
+      "stop": "Stop",
+      "stopRun": "Stop the run",
+      "close": "Close",
+      "minimize": "Minimize",
+      "restore": "Restore",
+      "open": "Open",
+      "search": "Search",
+      "noMatches": "Nothing matches \"{0}\"",
+      "dragAdjustHint": "Drag to adjust, or click the buttons."
+    },
+    "status": {
+      "setup": "Setup",
+      "setupNeeded": "Setup needed",
+      "notReady": "Not ready",
+      "ready": "Ready",
+      "readyTitle": "Ready when you are",
+      "running": "Running"
+    },
+    "window": {
+      "group": "Window",
+      "language": "Language",
+      "languageDetail": "Names that come from the game, such as duties and jobs, always follow the game client.",
+      "dragAnywhere": "Drag the window from anywhere",
+      "dragAnywhereDetail": "Off, only the header bar moves it."
+    },
+    "log": {
+      "title": "Log",
+      "subtitle": "What the plugin did, newest at the bottom. Copy it when something goes wrong.",
+      "copy": "Copy log",
+      "clear": "Clear",
+      "empty": "Nothing logged yet."
+    },
+    "about": {
+      "title": "About",
+      "version": "Version",
+      "madeBy": "Made by",
+      "licence": "Licence",
+      "source": "Source",
+      "commands": "Commands",
+      "credits": "Credits",
+      "creditIntro": "The window, its components and its look come from another plugin of this series:"
+    }
+  }
+}

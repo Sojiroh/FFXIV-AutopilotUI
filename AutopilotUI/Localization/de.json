@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "Start",
+      "stop": "Stopp",
+      "stopRun": "Durchlauf beenden",
+      "close": "Schließen",
+      "minimize": "Auf die Titelleiste verkleinern",
+      "restore": "Wiederherstellen",
+      "open": "Öffnen",
+      "search": "Suchen",
+      "noMatches": "Nichts passt zu „{0}“",
+      "dragAdjustHint": "Zum Anpassen ziehen oder die Tasten klicken."
+    },
+    "status": {
+      "setup": "Setup",
+      "setupNeeded": "Einrichtung nötig",
+      "notReady": "Nicht bereit",
+      "ready": "Bereit",
+      "readyTitle": "Bereit, wenn du es bist",
+      "running": "Läuft"
+    },
+    "window": {
+      "group": "Fenster",
+      "language": "Sprache",
+      "languageDetail": "Namen aus dem Spiel, etwa von Inhalten und Jobs, folgen immer dem Spielclient.",
+      "dragAnywhere": "Überall ziehen",
+      "dragAnywhereDetail": "Ist das aus, verschiebt nur die obere Leiste das Fenster."
+    },
+    "log": {
+      "title": "Protokoll",
+      "subtitle": "Was das Plugin getan hat, das Neueste unten. Kopiere es, wenn etwas schiefgeht.",
+      "copy": "Protokoll kopieren",
+      "clear": "Leeren",
+      "empty": "Noch nichts protokolliert."
+    },
+    "about": {
+      "title": "Über",
+      "version": "Version",
+      "madeBy": "Erstellt von",
+      "licence": "Lizenz",
+      "source": "Quellcode",
+      "commands": "Befehle",
+      "credits": "Mitwirkende",
+      "creditIntro": "Das Fenster, seine Bedienelemente und sein Aussehen stammen aus einem anderen Plugin dieser Reihe:"
+    }
+  }
+}

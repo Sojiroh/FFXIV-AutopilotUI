@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "开始",
+      "stop": "停止",
+      "stopRun": "停止运行",
+      "close": "关闭",
+      "minimize": "最小化",
+      "restore": "还原",
+      "open": "打开",
+      "search": "搜索",
+      "noMatches": "没有匹配“{0}”的结果",
+      "dragAdjustHint": "拖动调整，或点击按钮。"
+    },
+    "status": {
+      "setup": "设置",
+      "setupNeeded": "需要设置",
+      "notReady": "未就绪",
+      "ready": "就绪",
+      "readyTitle": "准备好了就开始",
+      "running": "运行中"
+    },
+    "window": {
+      "group": "窗口",
+      "language": "语言",
+      "languageDetail": "任务名、职业名等来自游戏的名称始终跟随游戏客户端。",
+      "dragAnywhere": "在任意位置拖动窗口",
+      "dragAnywhereDetail": "关闭时，只能通过标题栏移动窗口。"
+    },
+    "log": {
+      "title": "日志",
+      "subtitle": "插件执行过的操作，最新的在底部。出现问题时请复制日志。",
+      "copy": "复制日志",
+      "clear": "清空",
+      "empty": "尚无记录。"
+    },
+    "about": {
+      "title": "关于",
+      "version": "版本",
+      "madeBy": "作者",
+      "licence": "许可证",
+      "source": "源代码",
+      "commands": "命令",
+      "credits": "鸣谢",
+      "creditIntro": "本窗口、其组件和外观来自本系列的另一个插件："
+    }
+  }
+}

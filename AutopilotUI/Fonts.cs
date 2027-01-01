@@ -25,8 +25,9 @@ public static class Fonts
     private const int LatinAdditionalStart = 0x1E00;
     private const int LatinAdditionalEnd = 0x1EFF;
 
-    // Face index inside Dalamud's NotoSansCJK-Regular.ttc collection.
+    // Face indices inside Dalamud's NotoSansCJK-Regular.ttc collection.
     private const int NotoCjkJapaneseFace = 0;
+    private const int NotoCjkSimplifiedChineseFace = 2;
 
     private static readonly ushort[] LatinBlocks =
     [
@@ -50,6 +51,7 @@ public static class Fonts
     private static byte[]? latinFont;
     private static ushort[] latinRanges = [0];
     private static ushort[] mergeRanges = [0];
+    private static int cjkFace = NotoCjkJapaneseFace;
     private static float unitPx = UiBuilder.DefaultFontSizePx;
 
     private static IFontHandle? body;
@@ -82,6 +84,8 @@ public static class Fonts
             _ = atlas.BuildFontsAsync();
         }
     }
+
+    internal static void OnLanguageChanged() => Rebuild();
 
     internal static void Dispose()
     {
@@ -177,7 +181,7 @@ public static class Fonts
                 SizePx = sizePx,
                 GlyphRanges = mergeRanges,
                 MergeFont = primary,
-                FontNo = NotoCjkJapaneseFace,
+                FontNo = cjkFace,
             });
         }));
 
@@ -194,8 +198,9 @@ public static class Fonts
     }
 
     // The delegates above run again on every atlas rebuild, so refreshing these values and queueing a
-    // rebuild is all a Dalamud font change needs. The window's own text is English; names read from
-    // the game come in the client's language, so their letters are the only extra ones to carry.
+    // rebuild is all a language switch or a Dalamud font change needs. Beyond the chosen language's
+    // letters, the atlas carries every language's own name for the language picker, and the names
+    // read from the game, which come in the client's language whatever the window is set to.
     private static void RefreshRanges()
     {
         unitPx = builder?.DefaultFontSpec.SizePx ?? UiBuilder.DefaultFontSizePx;
@@ -205,6 +210,13 @@ public static class Fonts
         var extra = new bool[GlyphRanges.CodepointCount];
         GlyphRanges.MarkRanges(latin, LatinBlocks);
         GlyphRanges.MarkRanges(merge, SymbolBlocks);
+        GlyphRanges.MarkRanges(extra, Loc.Current.ExtraGlyphRanges);
+        GlyphRanges.MarkRanges(extra, Loc.CatalogGlyphRanges);
+        foreach (var language in Languages.All)
+        {
+            GlyphRanges.MarkText(extra, language.NativeName);
+        }
+
         if (gameText is not null)
         {
             foreach (var text in gameText())
@@ -232,6 +244,7 @@ public static class Fonts
 
         latinRanges = GlyphRanges.ToRanges(latin);
         mergeRanges = GlyphRanges.ToRanges(merge);
+        cjkFace = ReferenceEquals(Loc.Current, Languages.Chinese) ? NotoCjkSimplifiedChineseFace : NotoCjkJapaneseFace;
     }
 
     private static bool IsLatinCodepoint(int codepoint)

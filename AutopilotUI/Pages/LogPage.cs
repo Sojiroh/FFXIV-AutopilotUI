@@ -20,7 +20,7 @@ public static class LogPage
     public static AppPage Create(Func<string?>? context = null)
     {
         var view = new View(context);
-        return new AppPage("Log", FontAwesomeIcon.Terminal, view.Draw) { Badge = static () => Badge() };
+        return new AppPage(UiText.Log.Title, FontAwesomeIcon.Terminal, view.Draw) { Badge = static () => Badge() };
     }
 
     private static Vector4? Badge() => RunLog.Unseen switch
@@ -37,7 +37,7 @@ public static class LogPage
 
         public void Draw()
         {
-            PageHeader.Draw("Log", "What the plugin did, newest at the bottom. Copy it when something goes wrong.");
+            PageHeader.Draw(Loc.T(UiText.Log.Title), Loc.T(UiText.Log.Subtitle));
             RunLog.MarkSeen();
             if (version != RunLog.Version)
             {
@@ -45,13 +45,13 @@ public static class LogPage
                 lines = RunLog.Snapshot();
             }
 
-            if (PillButton.Draw("##ap_log_copy", "Copy log", Styling.AccentArc, PillButton.Emphasis.Tinted, FontAwesomeIcon.Copy, lines.Length > 0))
+            if (PillButton.Draw("##ap_log_copy", Loc.T(UiText.Log.Copy), Styling.AccentArc, PillButton.Emphasis.Tinted, FontAwesomeIcon.Copy, lines.Length > 0))
             {
                 ImGui.SetClipboardText(Text());
             }
 
             ImGui.SameLine();
-            if (PillButton.Draw("##ap_log_clear", "Clear", Styling.AccentRose, PillButton.Emphasis.Ghost, FontAwesomeIcon.Trash, lines.Length > 0))
+            if (PillButton.Draw("##ap_log_clear", Loc.T(UiText.Log.Clear), Styling.AccentRose, PillButton.Emphasis.Ghost, FontAwesomeIcon.Trash, lines.Length > 0))
             {
                 RunLog.Clear();
             }
@@ -65,7 +65,7 @@ public static class LogPage
 
             if (lines.Length == 0)
             {
-                TextDraw.Hint("Nothing logged yet.");
+                TextDraw.Hint(Loc.T(UiText.Log.Empty));
                 return;
             }
 
@@ -94,14 +94,16 @@ public static class LogPage
             }
         }
 
-        // Starts with what a bug report needs to be placed: versions, zone, and the plugin's own context.
+        // Starts with what a bug report needs to be placed: versions, zone, language, and the plugin's
+        // own context. English like the lines under it, whatever language the window is in.
         private string Text()
         {
             var manifest = Services.PluginInterface.Manifest;
             var text = new StringBuilder();
             text.Append(manifest.Name).Append(' ').Append(manifest.AssemblyVersion)
                 .Append(" · Dalamud ").Append(typeof(IDalamudPluginInterface).Assembly.GetName().Version)
-                .Append(" · zone ").Append(Services.ClientState.TerritoryType);
+                .Append(" · zone ").Append(Services.ClientState.TerritoryType)
+                .Append(" · UI ").Append(Loc.Current.Code);
             if (context?.Invoke() is { Length: > 0 } extra)
             {
                 text.Append(" · ").Append(extra);

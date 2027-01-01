@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "Iniciar",
+      "stop": "Parar",
+      "stopRun": "Parar a sessão",
+      "close": "Fechar",
+      "minimize": "Minimizar",
+      "restore": "Restaurar",
+      "open": "Abrir",
+      "search": "Buscar",
+      "noMatches": "Nada corresponde a \"{0}\"",
+      "dragAdjustHint": "Arraste para ajustar, ou clique nos botões."
+    },
+    "status": {
+      "setup": "Configurar",
+      "setupNeeded": "Falta configurar",
+      "notReady": "Não está pronto",
+      "ready": "Pronto",
+      "readyTitle": "Pronto quando você estiver",
+      "running": "Rodando"
+    },
+    "window": {
+      "group": "Janela",
+      "language": "Idioma",
+      "languageDetail": "Nomes que vêm do jogo, como conteúdos e jobs, sempre seguem o cliente do jogo.",
+      "dragAnywhere": "Arrastar a janela de qualquer lugar",
+      "dragAnywhereDetail": "Desativado, só a barra superior a move."
+    },
+    "log": {
+      "title": "Log",
+      "subtitle": "O que o plugin fez, com o mais recente embaixo. Copie quando algo der errado.",
+      "copy": "Copiar log",
+      "clear": "Limpar",
+      "empty": "Nada registrado ainda."
+    },
+    "about": {
+      "title": "Sobre",
+      "version": "Versão",
+      "madeBy": "Feito por",
+      "licence": "Licença",
+      "source": "Código-fonte",
+      "commands": "Comandos",
+      "credits": "Créditos",
+      "creditIntro": "A janela, seus componentes e seu visual vêm de outro plugin desta série:"
+    }
+  }
+}

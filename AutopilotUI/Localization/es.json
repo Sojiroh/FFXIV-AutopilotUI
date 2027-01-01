@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "Iniciar",
+      "stop": "Detener",
+      "stopRun": "Detener la sesión",
+      "close": "Cerrar",
+      "minimize": "Minimizar",
+      "restore": "Restaurar",
+      "open": "Abrir",
+      "search": "Buscar",
+      "noMatches": "Nada coincide con «{0}»",
+      "dragAdjustHint": "Arrastra para ajustar, o pulsa los botones."
+    },
+    "status": {
+      "setup": "Configurar",
+      "setupNeeded": "Falta configurar",
+      "notReady": "No está listo",
+      "ready": "Listo",
+      "readyTitle": "Listo cuando tú lo estés",
+      "running": "En marcha"
+    },
+    "window": {
+      "group": "Ventana",
+      "language": "Idioma",
+      "languageDetail": "Los nombres que vienen del juego, como los contenidos y los jobs, siempre siguen al cliente del juego.",
+      "dragAnywhere": "Arrastrar desde cualquier punto",
+      "dragAnywhereDetail": "Si está desactivado, solo la barra superior mueve la ventana."
+    },
+    "log": {
+      "title": "Registro",
+      "subtitle": "Lo que ha hecho el plugin, con lo más reciente abajo. Cópialo cuando algo vaya mal.",
+      "copy": "Copiar registro",
+      "clear": "Borrar",
+      "empty": "Todavía no hay nada registrado."
+    },
+    "about": {
+      "title": "Acerca de",
+      "version": "Versión",
+      "madeBy": "Creado por",
+      "licence": "Licencia",
+      "source": "Código fuente",
+      "commands": "Comandos",
+      "credits": "Créditos",
+      "creditIntro": "La ventana, sus componentes y su aspecto vienen de otro plugin de esta serie:"
+    }
+  }
+}

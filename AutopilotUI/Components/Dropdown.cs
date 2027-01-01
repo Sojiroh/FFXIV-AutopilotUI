@@ -487,7 +487,7 @@ public static class Dropdown
             .Push(ImGuiCol.FrameBgHovered, Vector4.Zero)
             .Push(ImGuiCol.FrameBgActive, Vector4.Zero))
         {
-            ImGui.InputTextWithHint(SearchId, hint ?? "Search", ref filter, FilterMaxLength);
+            ImGui.InputTextWithHint(SearchId, hint ?? Loc.T(UiText.Common.Search), ref filter, FilterMaxLength);
         }
 
         if (string.Equals(filter, state.Filter, StringComparison.Ordinal))
@@ -504,7 +504,7 @@ public static class Dropdown
     {
         using (Fonts.PushCaption())
         {
-            var text = $"Nothing matches \"{state.Filter}\"";
+            var text = Loc.T(UiText.Common.NoMatches, state.Filter);
             var padX = RowPadX * scale;
             TextDraw.At(TextDraw.Truncate(text, width - padX * 2f), origin + new Vector2(padX, RowPadY * scale), Styling.TextMuted);
         }

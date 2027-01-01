@@ -18,6 +18,8 @@ public static class SettingsControls
     private const float RangeDashSlot = 14f;
     private const float RangeDragSpeed = 0.25f;
 
+    private static readonly string[] languageNames = [.. Languages.All.Select(static language => language.NativeName)];
+
     public static float RangeInlineWidth()
         => RangeDragWidth * 2f + RangeDashSlot;
 
@@ -132,12 +134,21 @@ public static class SettingsControls
         ImGui.SetCursorScreenPos(slotOrigin with { X = slotOrigin.X + dashSlot });
     }
 
-    // The switches every window has; a Settings page puts it wherever it fits.
+    // The language picker and the switches every window has; a Settings page puts it wherever it fits.
     public static void DrawWindowGroup()
     {
-        using var group = SettingsGroup.Begin("Window");
+        using var group = SettingsGroup.Begin(Loc.T(UiText.Window.Group));
 
-        SettingsRow.Draw("Drag the window from anywhere", "Off, only the header bar moves it.", ToggleWidth,
+        SettingsRow.Draw(Loc.T(UiText.Window.Language), Loc.T(UiText.Window.LanguageDetail), RowComboWidth, static () =>
+        {
+            var selected = Math.Max(0, Array.IndexOf(Languages.All, Loc.Current));
+            if (Dropdown.Draw("##ap_language", languageNames, ref selected, RowComboWidth))
+            {
+                AutopilotApp.SetLanguage(Languages.All[selected].Code);
+            }
+        });
+
+        SettingsRow.Draw(Loc.T(UiText.Window.DragAnywhere), Loc.T(UiText.Window.DragAnywhereDetail), ToggleWidth,
             static () => DrawToggle(static () => AutopilotApp.Configuration.DragWindowFromAnywhere,
                 static value => AutopilotApp.Configuration.DragWindowFromAnywhere = value, "##ap_drag_anywhere"),
             SettingsRow.ToggleHeight);

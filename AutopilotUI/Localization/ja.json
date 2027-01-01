@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "開始",
+      "stop": "停止",
+      "stopRun": "周回を停止",
+      "close": "閉じる",
+      "minimize": "最小化",
+      "restore": "元に戻す",
+      "open": "開く",
+      "search": "検索",
+      "noMatches": "「{0}」に一致するものはありません",
+      "dragAdjustHint": "ドラッグして調整、またはボタンをクリック。"
+    },
+    "status": {
+      "setup": "設定",
+      "setupNeeded": "要セットアップ",
+      "notReady": "待機中",
+      "ready": "準備完了",
+      "readyTitle": "いつでも始められます",
+      "running": "実行中"
+    },
+    "window": {
+      "group": "ウィンドウ",
+      "language": "言語",
+      "languageDetail": "コンテンツ名やジョブ名など、ゲーム由来の名称は常にゲームクライアントに従います。",
+      "dragAnywhere": "どこでもドラッグで移動",
+      "dragAnywhereDetail": "オフにすると上部のバーでのみ移動します。"
+    },
+    "log": {
+      "title": "ログ",
+      "subtitle": "プラグインの動作記録です。最新の行が一番下に表示されます。不具合が起きたらコピーしてください。",
+      "copy": "ログをコピー",
+      "clear": "クリア",
+      "empty": "まだ何も記録されていません。"
+    },
+    "about": {
+      "title": "情報",
+      "version": "バージョン",
+      "madeBy": "制作",
+      "licence": "ライセンス",
+      "source": "ソース",
+      "commands": "コマンド",
+      "credits": "クレジット",
+      "creditIntro": "ウィンドウとその部品、デザインは、本シリーズの別のプラグインに由来します："
+    }
+  }
+}

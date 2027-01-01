@@ -83,14 +83,14 @@ internal static class HeaderBar
         var top = midY - buttonSize * 0.5f;
 
         ImGui.SetCursorScreenPos(new Vector2(end.X - padX - buttonSize, top));
-        if (IconButton.Draw(FontAwesomeIcon.Times, "##ap_close", buttonSize, tooltip: "Close"))
+        if (IconButton.Draw(FontAwesomeIcon.Times, "##ap_close", buttonSize, tooltip: Loc.T(UiText.Common.Close)))
         {
             window.IsOpen = false;
         }
 
         ImGui.SetCursorScreenPos(new Vector2(end.X - padX - buttonSize - stride, top));
         if (IconButton.Draw(compact ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, "##ap_minimize", buttonSize,
-                tooltip: compact ? "Restore" : "Minimize"))
+                tooltip: Loc.T(compact ? UiText.Common.Restore : UiText.Common.Minimize)))
         {
             window.ToggleCompact();
         }

@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "Démarrer",
+      "stop": "Arrêter",
+      "stopRun": "Arrêter la session",
+      "close": "Fermer",
+      "minimize": "Réduire",
+      "restore": "Restaurer",
+      "open": "Ouvrir",
+      "search": "Rechercher",
+      "noMatches": "Aucun résultat pour « {0} »",
+      "dragAdjustHint": "Glissez pour ajuster, ou cliquez les boutons."
+    },
+    "status": {
+      "setup": "Config.",
+      "setupNeeded": "Configuration requise",
+      "notReady": "Pas prêt",
+      "ready": "Prêt",
+      "readyTitle": "Prêt quand vous l'êtes",
+      "running": "En cours"
+    },
+    "window": {
+      "group": "Fenêtre",
+      "language": "Langue",
+      "languageDetail": "Les noms issus du jeu, comme les missions et les jobs, suivent toujours le client du jeu.",
+      "dragAnywhere": "Déplacer la fenêtre depuis n'importe où",
+      "dragAnywhereDetail": "Désactivé, seule la barre de titre la déplace."
+    },
+    "log": {
+      "title": "Journal",
+      "subtitle": "Ce que le plugin a fait, le plus récent en bas. Copiez-le en cas de problème.",
+      "copy": "Copier le journal",
+      "clear": "Effacer",
+      "empty": "Rien d'enregistré pour l'instant."
+    },
+    "about": {
+      "title": "À propos",
+      "version": "Version",
+      "madeBy": "Créé par",
+      "licence": "Licence",
+      "source": "Code source",
+      "commands": "Commandes",
+      "credits": "Crédits",
+      "creditIntro": "La fenêtre, ses composants et son apparence viennent d'un autre plugin de cette série :"
+    }
+  }
+}

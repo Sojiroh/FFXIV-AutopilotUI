@@ -49,7 +49,7 @@ public static class Stepper
             }
         }
 
-        if (ImGui.IsItemHovered()) Tooltip.Show("Drag to adjust, or click the buttons.");
+        if (ImGui.IsItemHovered()) Tooltip.Show(Loc.T(UiText.Common.DragAdjustHint));
 
         ImGui.SetCursorScreenPos(new Vector2(end.X - height, origin.Y));
         if (IconButton.Draw(FontAwesomeIcon.Plus, "##inc", height, enabled: value < max))

@@ -11,10 +11,10 @@ public sealed class AboutInfo
 {
     public string Licence { get; init; } = "AGPL-3.0-or-later";
 
-    public (string Command, string Does)[] Commands { get; init; } = [];
+    public (string Command, LocString Does)[] Commands { get; init; } = [];
 
     // Anything the plugin wants said under the credits, one paragraph each.
-    public string[] Notes { get; init; } = [];
+    public LocString[] Notes { get; init; } = [];
 }
 
 public static class AboutPage
@@ -24,24 +24,25 @@ public static class AboutPage
     public const string CreditText = "Based on Auto PVP Series Grind by XeldarAlz";
     public const string CreditUrl = "https://github.com/XeldarAlz/FFXIV-AutoPVPSeriesGrind";
 
-    public static AppPage Create(AboutInfo info) => new("About", FontAwesomeIcon.InfoCircle, () => Draw(info));
+    public static AppPage Create(AboutInfo info) => new(UiText.About.Title, FontAwesomeIcon.InfoCircle, () => Draw(info));
 
     private static void Draw(AboutInfo info)
     {
         var manifest = Services.PluginInterface.Manifest;
         PageHeader.Draw(manifest.Name, manifest.Punchline ?? string.Empty);
 
-        using (SettingsGroup.Begin("About"))
+        using (SettingsGroup.Begin(Loc.T(UiText.About.Title)))
         {
-            Fact("Version", manifest.AssemblyVersion.ToString());
-            Fact("Made by", manifest.Author);
-            Fact("Licence", info.Licence);
+            Fact(Loc.T(UiText.About.Version), manifest.AssemblyVersion.ToString());
+            Fact(Loc.T(UiText.About.MadeBy), manifest.Author);
+            Fact(Loc.T(UiText.About.Licence), info.Licence);
             if (manifest.RepoUrl is { Length: > 0 } repoUrl)
             {
-                SettingsRow.Draw("Source", repoUrl, PillButton.Width("Open", FontAwesomeIcon.ExternalLinkAlt) / ImGuiHelpers.GlobalScale,
+                var open = Loc.T(UiText.Common.Open);
+                SettingsRow.Draw(Loc.T(UiText.About.Source), repoUrl, PillButton.Width(open, FontAwesomeIcon.ExternalLinkAlt) / ImGuiHelpers.GlobalScale,
                     static () =>
                     {
-                        if (PillButton.Draw("##ap_about_source", "Open", Styling.AccentArc, PillButton.Emphasis.Tinted, FontAwesomeIcon.ExternalLinkAlt))
+                        if (PillButton.Draw("##ap_about_source", Loc.T(UiText.Common.Open), Styling.AccentArc, PillButton.Emphasis.Tinted, FontAwesomeIcon.ExternalLinkAlt))
                         {
                             UrlActions.OpenOrCopy(Services.PluginInterface.Manifest.RepoUrl!);
                         }
@@ -51,18 +52,18 @@ public static class AboutPage
 
         if (info.Commands.Length > 0)
         {
-            using (SettingsGroup.Begin("Commands"))
+            using (SettingsGroup.Begin(Loc.T(UiText.About.Commands)))
             {
                 foreach (var (command, does) in info.Commands)
                 {
-                    Fact(command, does);
+                    Fact(command, Loc.T(does));
                 }
             }
         }
 
-        using (SettingsGroup.Begin("Credits"))
+        using (SettingsGroup.Begin(Loc.T(UiText.About.Credits)))
         {
-            SettingsRow.Note("The window, its components and its look come from another plugin of this series:", Styling.TextSecondary);
+            SettingsRow.Note(Loc.T(UiText.About.CreditIntro), Styling.TextSecondary);
             SettingsRow.Note(CreditText, Styling.TextStrong);
             if (PillButton.Draw("##ap_about_credit", CreditUrl, Styling.AccentArc, PillButton.Emphasis.Ghost, FontAwesomeIcon.ExternalLinkAlt))
             {
@@ -71,7 +72,7 @@ public static class AboutPage
 
             foreach (var note in info.Notes)
             {
-                SettingsRow.Note(note);
+                SettingsRow.Note(Loc.T(note));
             }
         }
     }

@@ -1,0 +1,48 @@
+{
+  "ui": {
+    "common": {
+      "start": "Başlat",
+      "stop": "Durdur",
+      "stopRun": "Oturumu durdur",
+      "close": "Kapat",
+      "minimize": "Küçült",
+      "restore": "Geri yükle",
+      "open": "Aç",
+      "search": "Ara",
+      "noMatches": "\"{0}\" ile eşleşen yok",
+      "dragAdjustHint": "Ayarlamak için sürükle, ya da düğmelere tıkla."
+    },
+    "status": {
+      "setup": "Kurulum",
+      "setupNeeded": "Kurulum gerekli",
+      "notReady": "Hazır değil",
+      "ready": "Hazır",
+      "readyTitle": "Sen hazır olunca",
+      "running": "Çalışıyor"
+    },
+    "window": {
+      "group": "Pencere",
+      "language": "Dil",
+      "languageDetail": "İçerik ve job adları gibi oyundan gelen adlar her zaman oyun istemcisini izler.",
+      "dragAnywhere": "Pencereyi her yerinden sürükle",
+      "dragAnywhereDetail": "Kapalıyken yalnızca başlık çubuğu taşır."
+    },
+    "log": {
+      "title": "Günlük",
+      "subtitle": "Eklentinin yaptıkları, en yenisi en altta. Bir şeyler ters giderse kopyala.",
+      "copy": "Günlüğü kopyala",
+      "clear": "Temizle",
+      "empty": "Henüz bir kayıt yok."
+    },
+    "about": {
+      "title": "Hakkında",
+      "version": "Sürüm",
+      "madeBy": "Yapan",
+      "licence": "Lisans",
+      "source": "Kaynak",
+      "commands": "Komutlar",
+      "credits": "Emeği geçenler",
+      "creditIntro": "Pencere, bileşenleri ve görünümü bu serinin başka bir eklentisinden geliyor:"
+    }
+  }
+}

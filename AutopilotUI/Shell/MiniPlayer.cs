@@ -56,7 +56,7 @@ internal static class MiniPlayer
         TextDraw.At(TextDraw.Truncate(status.Detail, barX - 16f * scale - textX), new Vector2(textX, top + phaseSize.Y + gap), Styling.TextStrong);
 
         ImGui.SetCursorScreenPos(new Vector2(end.X - padX - buttonSize, midY - buttonSize * 0.5f));
-        if (IconButton.Draw(FontAwesomeIcon.Stop, "##ap_mini_stop", buttonSize, Styling.AccentRose, "Stop the run"))
+        if (IconButton.Draw(FontAwesomeIcon.Stop, "##ap_mini_stop", buttonSize, Styling.AccentRose, Loc.T(UiText.Common.StopRun)))
         {
             run.Stop();
         }
@@ -64,7 +64,7 @@ internal static class MiniPlayer
         if (finish is { } action)
         {
             ImGui.SetCursorScreenPos(new Vector2(end.X - padX - controlsWidth, midY - buttonSize * 0.5f));
-            if (IconButton.Draw(FontAwesomeIcon.FlagCheckered, "##ap_mini_finish", buttonSize, action.Accent, $"{action.Title}: {action.Detail}"))
+            if (IconButton.Draw(FontAwesomeIcon.FlagCheckered, "##ap_mini_finish", buttonSize, action.Accent, action.Title))
             {
                 run.ToggleFinish();
             }

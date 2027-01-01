@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>AutopilotUI</AssemblyName>
     <RootNamespace>AutopilotUI</RootNamespace>
-    <Version>1.0.0.0</Version>
+    <Version>1.1.0.0</Version>
     <Authors>Sojiroh</Authors>
     <Copyright>Copyright (c) Sojiroh, XeldarAlz</Copyright>
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
@@ -24,6 +24,14 @@
   <ItemGroup>
     <Content Include="Fonts\*.ttf;Fonts\*.txt">
       <Link>Fonts\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- The library's own strings in each language, kept apart from the plugin's files of the same name. -->
+  <ItemGroup>
+    <Content Include="Localization\*.json">
+      <Link>Localization\AutopilotUI\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

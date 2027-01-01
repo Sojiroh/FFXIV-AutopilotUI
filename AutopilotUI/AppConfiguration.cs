@@ -12,6 +12,9 @@ public abstract class AppConfiguration : IPluginConfiguration
 
     public int Version { get; set; }
 
+    // A code from Languages; empty until the first launch has picked one.
+    public string Language { get; set; } = string.Empty;
+
     public bool DragWindowFromAnywhere { get; set; }
 
     public void Save()

@@ -17,7 +17,7 @@ public static class TextDraw
 
     private readonly record struct TruncatedText(string Source, float MaxWidth, float FontSize, string Result);
 
-    public static string Upper(string text) => text.ToUpperInvariant();
+    public static string Upper(string text) => Loc.Upper(text);
 
     public static Vector2 Measure(string text) => ImGui.CalcTextSize(text);
 
